@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biodata Sai — Arsip Hidup & Kenalan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="login-screen" class="login-screen">
+    <div class="paper-card login-card">
+      <div class="tape tape-top"></div>
+
+      <div class="polaroid login-polaroid" id="login-polaroid-box">
+        <div class="polaroid-img-wrap">
+          <img id="login-sai-photo" src="" alt="Foto Sai" class="hidden" />
+          <div id="login-sai-placeholder" class="polaroid-placeholder">Foto Sai</div>
+          <label for="upload-login-photo" class="upload-overlay" title="Tambahkan / Ganti Foto Sai">
+            📷 Ganti Foto
+          </label>
+          <input type="file" id="upload-login-photo" accept="image/*" hidden />
+        </div>
+        <div class="polaroid-caption">Sai, 2009–∞</div>
+      </div>
+
+      <div class="badge-pill">ARSIP PRIBADI • TERKUNCI</div>
+      <h1 class="title-serif">Biodata Sai</h1>
+      <p class="subtitle-hand">"hallowww, mau tau tentang sai? nyawanya sebagian ada disini."</p>
+
+      <form id="login-step-1" class="login-form">
+        <label class="field-label" for="login-name">NAMA LENGKAP</label>
+        <input type="text" id="login-name" placeholder="Masukkan nama lengkap..." required />
+
+        <label class="field-label" for="login-pass">KATA SANDI</label>
+        <input type="password" id="login-pass" placeholder="Masukkan angka sandi..." required />
+
+        <button type="submit" class="btn-primary">Buka Arsip</button>
+        <p id="login-error" class="error-msg hidden"></p>
+      </form>
+
+      <div id="login-step-2" class="login-form hidden">
+        <p class="role-title">Masuk sebagai siapa nih?</p>
+        <div class="role-buttons">
+          <button type="button" id="btn-role-owner" class="btn-role btn-owner">👑 Sai (Owner)</button>
+          <button type="button" id="btn-role-guest" class="btn-role btn-guest">👀 Teman (Penonton)</button>
+        </div>
+
+        <div id="owner-pass-box" class="hidden">
+          <label class="field-label" for="owner-pass">SANDI KHUSUS OWNER</label>
+          <input type="password" id="owner-pass" placeholder="Masukkan sandi owner..." />
+          <button type="button" id="btn-submit-owner" class="btn-primary">Masuk sebagai Sai</button>
+          <p id="owner-error" class="error-msg hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-app" class="hidden">
+ 
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-hand">Biodata Sai</span>
+          <span id="role-badge" class="role-badge"></span>
+        </div>
+        <nav class="nav-links">
+          <a href="#biodata">Biodata</a>
+          <a href="#usia">Galeri Usia</a>
+          <a href="#sekolah">Sekolah</a>
+          <a href="#kenalan">Kenalan</a>
+        </nav>
+        <div class="topbar-actions">
+          <button id="btn-sound" class="btn-icon" title="Efek suara">🔊</button>
+          <button id="btn-logout" class="btn-outline-sm">Keluar / Ganti Mode</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="biodata" class="section reveal">
+        <div class="paper-card hero-grid">
+          <div class="tape tape-tl"></div>
+          <div class="hero-photo-col">
+            <div class="polaroid hero-polaroid">
+              <div class="polaroid-img-wrap">
+                <img id="main-sai-photo" src="" alt="Foto Sai" class="hidden" />
+                <div id="main-sai-placeholder" class="polaroid-placeholder">Foto Sai</div>
+                <label for="upload-main-photo" class="upload-overlay owner-only">📷 Ganti Foto</label>
+                <input type="file" id="upload-main-photo" accept="image/*" hidden />
+              </div>
+              <div class="polaroid-caption">Muhammad Saipul Rijal</div>
+            </div>
+            <div class="quote-box">
+              <p class="hand-quote">"jauh bukan berarti mustahil, asing bukan berarti tak bisa menjadi rumah"</p>
+            </div>
+          </div>
+
+          <div class="hero-info-col">
+            <div class="section-tag">PROFIL UTAMA</div>
+            <h2 class="title-serif" id="bio-fullname">Muhammad Saipul Rijal</h2>
+            <p class="meta-line">Panggilan: <strong id="bio-nickname">Sai, Saipul</strong> • Zodiak: <strong>Cancer</strong></p>
+
+            <div class="timers-grid">
+              <div class="timer-card">
+                <div class="timer-label">Sudah Hidup Selama</div>
+                <div id="life-countup" class="timer-value">--</div>
+              </div>
+              <div class="timer-card">
+                <div class="timer-label">Hitung Mundur Ultah (17 Juli)</div>
+                <div id="bday-countdown" class="timer-value">--</div>
+              </div>
+            </div>
+
+            <div class="bio-grid">
+              <div><span class="k">TTL:</span> Aceh Tamiang, 17 Juli 2009</div>
+              <div><span class="k">Domisili Sekarang:</span> Deli Serdang, Sumut (<a href="https://maps.app.goo.gl/G7N9ozhQZ48mtapi6" target="_blank">Maps ↗</a>)</div>
+              <div><span class="k">Gol. Darah / TB / BB:</span> O • 156 cm • 48 kg</div>
+              <div><span class="k">Hobi Utama:</span> Melukis, Menulis, Mendaki</div>
+              <div><span class="k">Favorit:</span> Bakso, Jus Jeruk, Biru, Angka 7, Sabtu</div>
+              <div><span class="k">Tidak Suka:</span> Jengkol, Pete, Jus Alpukat, Sayur</div>
+              <div>
+                <span class="k">Lagu Andalan:</span>
+                <a href="https://open.spotify.com/search/December%20Neck%20Deep" target="_blank" class="spotify-link">
+                  🎧 December - Neck Deep (Spotify ↗)
+                </a>
+              </div>
+              <div><span class="k">Film / Serial / Anime / Buku:</span> Cinta Dalam Ikhlas • My Heart The Series • Gotoubun no Hanayome • Ranah 3 Warna</div>
+              <div><span class="k">Mimpi Besar:</span> Arsitek</div>
+              <div><span class="k">MBTI:</span> The Adventurer + Introvert (bisa ekstrovert sama orang tepat)</div>
+              <div><span class="k">Kelebihan / Kekurangan:</span> Bisa bikin orang tersenyum / susah bikin diri sendiri tersenyum</div>
+              <div><span class="k">Fun Fact:</span> Random & humoris sama orang tepat; suka ngasih sentilan kasih sayang</div>
+              <div><span class="k">Mood:</span> Bad mood kalau ingat masa lalu & gak dihargai. Good mood kalau sama orang tersayang</div>
+            </div>
+
+            <div class="socials-row">
+              <a href="https://instagram.com/" target="_blank" class="soc-btn">Instagram</a>
+              <a href="https://tiktok.com/" target="_blank" class="soc-btn">TikTok</a>
+              <a href="https://x.com/" target="_blank" class="soc-btn">X</a>
+              <a href="https://open.spotify.com/" target="_blank" class="soc-btn">Spotify</a>
+              <a href="https://wa.me/" target="_blank" class="soc-btn">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="usia" class="section reveal">
+        <div class="section-header">
+          <div class="section-tag">ARSIP WAKTU</div>
+          <h2 class="title-serif">Galeri Berdasarkan Usia</h2>
+          <p class="section-desc">Pilih rentang usia buat lihat cerita singkat & foto-foto di masa itu.</p>
+        </div>
+        <div id="age-tabs" class="tabs-row"></div>
+        <div class="paper-card age-content">
+          <h3 id="age-title" class="title-serif"></h3>
+          <p id="age-story" class="age-story"></p>
+          <div id="age-photos" class="polaroid-grid"></div>
+          <div class="owner-only age-upload-wrap">
+            <label for="upload-age-photo" class="btn-outline-sm">+ Tambah Foto Polaroid Usia Ini</label>
+            <input type="file" id="upload-age-photo" accept="image/*" hidden />
+          </div>
+        </div>
+      </section>
+
+      <section id="sekolah" class="section reveal">
+        <div class="section-header">
+          <div class="section-tag">JEJAK HIDUP</div>
+          <h2 class="title-serif">Sekolah & Pengalaman Kerja</h2>
+          <p class="section-desc">Klik masing-masing kartu sekolah buat buka pop-up detail, link Google Maps, dan 3 polaroid khusus.</p>
+        </div>
+        <div id="schools-grid" class="cards-grid"></div>
+
+        <div class="paper-card work-card">
+          <div class="work-img-wrap">
+            <img id="work-photo" src="" alt="Percetakan Ceria Stationery" class="hidden" />
+            <div id="work-placeholder" class="work-placeholder">Foto Percetakan Ceria Stationery</div>
+            <label for="upload-work-photo" class="upload-overlay owner-only">📷 Ganti Foto Tempat</label>
+            <input type="file" id="upload-work-photo" accept="image/*" hidden />
+          </div>
+          <div class="work-info">
+            <div class="section-tag">PENGALAMAN & KERJA</div>
+            <h3 class="title-serif">Percetakan Ceria Stationery</h3>
+            <p>Bekerja part-time shift malam di percetakan, sekaligus menerima jokian tugas makalah, laporan, dan lainnya. Di SMK lama juga aktif di organisasi <strong>TMK (Tim Media Kesiswaan)</strong> sebagai PDD, dokumentasi, dan pengelolaan medsos sekolah.</p>
+            <a href="https://maps.app.goo.gl/fJEDVEERk4c3Baub6" target="_blank" class="btn-outline-sm">Buka Google Maps ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="kenalan" class="section reveal">
+        <div class="section-header">
+          <div class="section-tag">ORANG-ORANG DI HIDUP SAI</div>
+          <h2 class="title-serif">Daftar Kenalan</h2>
+          <p class="section-desc">Filter berdasarkan status hubungan, atau klik kartu untuk membuka biodata lengkapnya.</p>
+        </div>
+
+        <div class="kenalan-controls">
+          <div id="kenalan-filters" class="filters-row"></div>
+          <input type="text" id="kenalan-search" class="search-input" placeholder="Cari nama kenalan..." />
+        </div>
+
+        <div id="kenalan-grid" class="kenalan-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Dibuat khusus sebagai arsip hidup digital • <strong>Biodata Sai</strong> © 2026</p>
+    </footer>
+  </div>
+
+  <div id="school-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close="school-modal"></div>
+    <div class="modal-box modal-wide paper-card">
+      <button class="modal-close" data-close="school-modal">✕</button>
+      <div class="school-modal-top">
+        <div class="school-modal-cover">
+          <img id="sm-cover-img" src="" alt="Foto Sekolah" class="hidden" />
+          <div id="sm-cover-placeholder" class="work-placeholder">Foto Tempat Sekolah</div>
+          <label for="upload-sm-cover" class="upload-overlay owner-only">📷 Ganti Foto Tempat</label>
+          <input type="file" id="upload-sm-cover" accept="image/*" hidden />
+        </div>
+        <div class="school-modal-info">
+          <span id="sm-years" class="badge-pill"></span>
+          <h2 id="sm-name" class="title-serif"></h2>
+          <p id="sm-desc"></p>
+          <a id="sm-maps" href="#" target="_blank" class="btn-outline-sm">Buka Google Maps ↗</a>
+        </div>
+      </div>
+
+      <div class="school-modal-exp">
+        <h4 class="field-label">CERITA / PENGALAMAN SAI DI SINI</h4>
+        <textarea id="sm-exp-input" rows="3" class="owner-only"></textarea>
+        <p id="sm-exp-view" class="guest-only"></p>
+        <button id="btn-save-school-exp" class="btn-primary owner-only" style="margin-top:8px;">Simpan Cerita</button>
+      </div>
+
+      <h4 class="field-label" style="margin-top:16px;">3 POLAROID FOTO SAI</h4>
+      <div id="sm-polaroids" class="polaroid-grid three-cols"></div>
+    </div>
+  </div>
+
+  <div id="kenalan-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close="kenalan-modal"></div>
+    <div class="modal-box modal-wide paper-card kenalan-detail-box">
+      <button class="modal-close" data-close="kenalan-modal">✕</button>
+      <div class="kd-left">
+        <div class="polaroid kd-polaroid">
+          <div class="polaroid-img-wrap">
+            <img id="kd-photo" src="" alt="Foto Kenalan" class="hidden" />
+            <div id="kd-photo-placeholder" class="polaroid-placeholder">Foto</div>
+          </div>
+          <div id="kd-caption" class="polaroid-caption"></div>
+        </div>
+      </div>
+      <div class="kd-right">
+        <span id="kd-badge" class="badge-pill"></span>
+        <h2 id="kd-name" class="title-serif"></h2>
+        <div id="kd-details" class="bio-grid"></div>
+        <div class="kd-socials" id="kd-socials"></div>
+        <div class="kd-actions owner-only">
+          <button id="btn-edit-kenalan" class="btn-outline-sm">✏️ Edit Kartu</button>
+          <button id="btn-delete-kenalan" class="btn-danger-sm">🗑️ Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="kenalan-form-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close="kenalan-form-modal"></div>
+    <div class="modal-box modal-wide paper-card">
+      <button class="modal-close" data-close="kenalan-form-modal">✕</button>
+      <h2 id="kf-title" class="title-serif">Tambah Kenalan</h2>
+      <form id="kenalan-form" class="kf-grid">
+        <input type="hidden" id="kf-id" />
+        <div>
+          <label class="field-label">Kategori</label>
+          <select id="kf-category">
+            <option value="Keluarga">Keluarga</option>
+            <option value="Teman">Teman</option>
+            <option value="Sahabat">Sahabat</option>
+            <option value="Pacar">Pacar</option>
+            <option value="Mantan & Mantan HTS">Mantan & Mantan HTS</option>
+            <option value="Kenalan">Kenalan</option>
+          </select>
+        </div>
+        <div><label class="field-label">Nama Lengkap</label><input id="kf-name" required /></div>
+        <div><label class="field-label">Panggilan</label><input id="kf-nick" /></div>
+        <div><label class="field-label">Umur</label><input id="kf-age" /></div>
+        <div><label class="field-label">Tanggal Lahir</label><input id="kf-dob" /></div>
+        <div><label class="field-label">Gender</label><input id="kf-gender" /></div>
+        <div><label class="field-label">Agama</label><input id="kf-religion" /></div>
+        <div><label class="field-label">Alamat</label><input id="kf-address" /></div>
+        <div><label class="field-label">Nama Ayah</label><input id="kf-father" /></div>
+        <div><label class="field-label">Nama Ibu</label><input id="kf-mother" /></div>
+        <div><label class="field-label">Rating Kedekatan (1-5)</label><input id="kf-rating" type="number" min="1" max="5" value="3" /></div>
+        <div><label class="field-label">Link WhatsApp</label><input id="kf-wa" placeholder="https://wa.me/..." /></div>
+        <div><label class="field-label">Link Instagram</label><input id="kf-ig" placeholder="https://instagram.com/..." /></div>
+        <div><label class="field-label">Link TikTok</label><input id="kf-tt" placeholder="https://tiktok.com/..." /></div>
+        <div id="kf-special-date-wrap" class="hidden">
+          <label id="kf-special-date-label" class="field-label">Tanggal Spesial</label>
+          <input id="kf-special-date" />
+        </div>
+        <div class="full-col"><label class="field-label">Awal Mula Kenal</label><input id="kf-met" /></div>
+        <div class="full-col"><label class="field-label">Kesan & Pesan / Kenangan</label><textarea id="kf-memo" rows="2"></textarea></div>
+        <div class="full-col"><label class="field-label">Catatan Rahasia Sai</label><textarea id="kf-secret" rows="2"></textarea></div>
+        <div class="full-col">
+          <label class="field-label">Foto Kenalan</label>
+          <input type="file" id="kf-photo-file" accept="image/*" />
+        </div>
+        <div class="full-col">
+          <button type="submit" class="btn-primary">Simpan Kartu Kenalan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
