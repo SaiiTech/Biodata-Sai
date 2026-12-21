@@ -194,7 +194,7 @@ document.getElementById('btn-submit-owner').addEventListener('click', () => {
     err.classList.add('hidden');
     enterApp(true);
   } else {
-    err.textContent = 'salah bjir, tanya si sai noh';
+    err.textContent = 'salah!! kamu bukan si sai?';
     err.classList.remove('hidden');
   }
 });
