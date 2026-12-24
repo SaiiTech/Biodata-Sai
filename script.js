@@ -147,15 +147,6 @@ function syncSaiPhotos() {
   });
 }
 
-document.getElementById('upload-login-photo').addEventListener('change', e => {
-  if (!e.target.files[0]) return;
-  readImage(e.target.files[0], url => {
-    appData.saiPhoto = url;
-    saveData();
-    syncSaiPhotos();
-  });
-});
-
 document.getElementById('upload-main-photo').addEventListener('change', e => {
   if (!e.target.files[0] || !isOwner) return;
   readImage(e.target.files[0], url => {
@@ -617,5 +608,4 @@ function renderAll() {
   setupReveal();
 }
 
-// Init login photo
 syncSaiPhotos();
