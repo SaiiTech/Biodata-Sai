@@ -311,6 +311,19 @@
     </div>
   </div>
 
+  <div id="photo-lightbox" class="modal hidden">
+    <div class="modal-backdrop" data-close="photo-lightbox"></div>
+    <div class="modal-box paper-card" style="max-width: 520px; text-align: center;">
+      <button class="modal-close" data-close="photo-lightbox">✕</button>
+      <div class="polaroid" style="margin: 8px auto 0; max-width: 380px;">
+        <div class="polaroid-img-wrap">
+          <img id="lightbox-img" src="" alt="Preview Foto" />
+        </div>
+        <div id="lightbox-caption" class="polaroid-caption"></div>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

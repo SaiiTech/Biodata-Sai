@@ -609,3 +609,16 @@ function renderAll() {
 }
 
 syncSaiPhotos();
+
+function openPhotoLightbox(src, caption = '') {
+  if (!src) return;
+  playClick();
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = caption;
+  document.getElementById('photo-lightbox').classList.remove('hidden');
+}
+
+document.getElementById('main-sai-photo').addEventListener('click', () => {
+  if (!appData.saiPhoto) return;
+  openPhotoLightbox(appData.saiPhoto, 'Muhammad Saipul Rijal');
+});
