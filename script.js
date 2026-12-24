@@ -484,11 +484,12 @@ function openKenalanDetail(id) {
     <div><span class="k">Catatan Rahasia:</span> ${k.secret || '-'}</div>
   `;
 
-  const soc = document.getElementById('kd-socials');
+ const soc = document.getElementById('kd-socials');
   soc.innerHTML = '';
-  if (k.wa) soc.innerHTML += `<a href="${k.wa}" target="_blank" class="soc-btn">WhatsApp ↗</a>`;
-  if (k.ig) soc.innerHTML += `<a href="${k.ig}" target="_blank" class="soc-btn">Instagram ↗</a>`;
-  if (k.tt) soc.innerHTML += `<a href="${k.tt}" target="_blank" class="soc-btn">TikTok ↗</a>`;
+  const waUrl = formatWaUrl(k.wa);
+  if (waUrl) soc.innerHTML += `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="soc-btn">WhatsApp ↗</a>`;
+  if (k.ig) soc.innerHTML += `<a href="${k.ig}" target="_blank" rel="noopener noreferrer" class="soc-btn">Instagram ↗</a>`;
+  if (k.tt) soc.innerHTML += `<a href="${k.tt}" target="_blank" rel="noopener noreferrer" class="soc-btn">TikTok ↗</a>`;
 
   applyRoleVisibility();
   document.getElementById('kenalan-modal').classList.remove('hidden');
@@ -622,3 +623,17 @@ document.getElementById('main-sai-photo').addEventListener('click', () => {
   if (!appData.saiPhoto) return;
   openPhotoLightbox(appData.saiPhoto, 'Muhammad Saipul Rijal');
 });
+
+function formatWaUrl(raw) {
+  if (!raw) return '';
+  const trimmed = String(raw).trim();
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  let digits = trimmed.replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('0')) {
+    digits = '62' + digits.slice(1);
+  }
+  return `https://wa.me/${digits}`;
+}
